@@ -19,15 +19,15 @@
                         :current="request()->routeIs('dashboard')"
                         wire:navigate
                     >
-                        {{ __('Employees') }}
+                        {{ __('Dashboard') }}
                     </flux:navlist.item>
                     <flux:navlist.item
                         icon="layout-grid"
-                        :href="route('departments.index')"
-                        :current="request()->routeIs('departments.*')"
+                        :href="route('categories.index')"
+                        :current="request()->routeIs('categories.*')"
                         wire:navigate
                     >
-                        {{ __('Departments') }}
+                        {{ __('Categories') }}
                     </flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>

@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Department;
-use App\Models\Employee;
+use App\Models\Book;
+use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -19,116 +19,96 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $departments = collect([
+        $categories = collect([
             [
-                'name' => 'Engineering',
-                'location' => '5F Innovation Hub',
-                'head_name' => 'Ava Santos',
-                'contact_email' => 'engineering@example.com',
-                'description' => 'Builds and maintains the core products.',
+                'name' => 'Fiction',
+                'description' => 'Imaginative works of prose, especially novels, that describe imaginary events and people.',
             ],
             [
-                'name' => 'People Operations',
-                'location' => '3F West Wing',
-                'head_name' => 'Miguel Dela Cruz',
-                'contact_email' => 'people@example.com',
-                'description' => 'Handles recruiting, payroll, and employee wellness.',
+                'name' => 'Science Fiction',
+                'description' => 'Fiction based on imagined future scientific or technological advances and major social or environmental changes.',
             ],
             [
-                'name' => 'Customer Success',
-                'location' => '4F East Wing',
-                'head_name' => 'Rowena Lopez',
-                'contact_email' => 'success@example.com',
-                'description' => 'Supports enterprise customers and onboarding.',
+                'name' => 'Mystery',
+                'description' => 'A genre of fiction in which a detective, or other professional, solves a crime or series of crimes.',
             ],
             [
-                'name' => 'Finance',
-                'location' => '2F North Wing',
-                'head_name' => 'Paolo Garcia',
-                'contact_email' => 'finance@example.com',
-                'description' => 'Budgeting, procurement, and executive reporting.',
+                'name' => 'Biography',
+                'description' => 'An account of someone\'s life written by someone else.',
             ],
             [
-                'name' => 'Design Studio',
-                'location' => '5F Creative Corner',
-                'head_name' => 'Leah Villanueva',
-                'contact_email' => 'design@example.com',
-                'description' => 'Product branding, UX research, and design systems.',
+                'name' => 'History',
+                'description' => 'The study of past events, particularly in human affairs.',
             ],
         ])
-            ->map(fn (array $data) => Department::create($data))
+            ->map(fn (array $data) => Category::create($data))
             ->values();
 
-        $employees = [
+        $books = [
             [
-                'employee_code' => 'EMP-1001',
-                'first_name' => 'Joaquin',
-                'last_name' => 'Narvaez',
-                'email' => 'joaquin.narvaez@example.com',
-                'job_title' => 'Senior Backend Engineer',
-                'employment_type' => 'Full-time',
-                'phone' => '09171234567',
-                'hire_date' => now()->subMonths(18),
-                'salary' => 95000,
-                'notes' => 'Owns the payroll microservice.',
-                'department_id' => $departments[0]->id,
+                'isbn' => '978-0-123456-78-9',
+                'title' => 'The Great Adventure',
+                'author' => 'Jane Smith',
+                'publisher' => 'Literary Press',
+                'publication_year' => 2023,
+                'pages' => 350,
+                'description' => 'An epic tale of adventure and discovery.',
+                'category_id' => $categories[0]->id,
             ],
             [
-                'employee_code' => 'EMP-1002',
-                'first_name' => 'Mikaela',
-                'last_name' => 'Uy',
-                'email' => 'mikaela.uy@example.com',
-                'job_title' => 'UX Researcher',
-                'employment_type' => 'Full-time',
-                'phone' => '09181231234',
-                'hire_date' => now()->subMonths(10),
-                'salary' => 72000,
-                'notes' => 'Leads the quarterly customer listening tour.',
-                'department_id' => $departments[4]->id,
+                'isbn' => '978-0-234567-89-0',
+                'title' => 'Stars Beyond',
+                'author' => 'Robert Johnson',
+                'publisher' => 'Sci-Fi Books',
+                'publication_year' => 2022,
+                'pages' => 420,
+                'description' => 'A journey through the cosmos and beyond.',
+                'category_id' => $categories[1]->id,
             ],
             [
-                'employee_code' => 'EMP-1003',
-                'first_name' => 'Rafael',
-                'last_name' => 'Torres',
-                'email' => 'rafael.torres@example.com',
-                'job_title' => 'People Operations Specialist',
-                'employment_type' => 'Full-time',
-                'phone' => '09191239876',
-                'hire_date' => now()->subMonths(6),
-                'salary' => 63000,
-                'notes' => 'Certified mental health first responder.',
-                'department_id' => $departments[1]->id,
+                'isbn' => '978-0-345678-90-1',
+                'title' => 'The Hidden Clue',
+                'author' => 'Sarah Williams',
+                'publisher' => 'Mystery House',
+                'publication_year' => 2024,
+                'pages' => 280,
+                'description' => 'A detective story full of twists and turns.',
+                'category_id' => $categories[2]->id,
             ],
             [
-                'employee_code' => 'EMP-1004',
-                'first_name' => 'Sofia',
-                'last_name' => 'Alvarez',
-                'email' => 'sofia.alvarez@example.com',
-                'job_title' => 'Account Manager',
-                'employment_type' => 'Full-time',
-                'phone' => '09171239888',
-                'hire_date' => now()->subMonths(3),
-                'salary' => 68000,
-                'notes' => 'Owns onboarding for top 5 enterprise accounts.',
-                'department_id' => $departments[2]->id,
+                'isbn' => '978-0-456789-01-2',
+                'title' => 'Life of a Leader',
+                'author' => 'Michael Brown',
+                'publisher' => 'Biography Press',
+                'publication_year' => 2021,
+                'pages' => 500,
+                'description' => 'The inspiring story of a great leader.',
+                'category_id' => $categories[3]->id,
             ],
             [
-                'employee_code' => 'EMP-1005',
-                'first_name' => 'Ethan',
-                'last_name' => 'Jacinto',
-                'email' => 'ethan.jacinto@example.com',
-                'job_title' => 'Financial Analyst',
-                'employment_type' => 'Contract',
-                'phone' => null,
-                'hire_date' => now()->subMonth(),
-                'salary' => 54000,
-                'notes' => 'Working on the FY25 budget refresh.',
-                'department_id' => $departments[3]->id,
+                'isbn' => '978-0-567890-12-3',
+                'title' => 'World Wars: A History',
+                'author' => 'Emily Davis',
+                'publisher' => 'Historical Books',
+                'publication_year' => 2020,
+                'pages' => 600,
+                'description' => 'A comprehensive account of the world wars.',
+                'category_id' => $categories[4]->id,
+            ],
+            [
+                'isbn' => '978-0-678901-23-4',
+                'title' => 'The Lost City',
+                'author' => 'David Miller',
+                'publisher' => 'Adventure Publishing',
+                'publication_year' => 2023,
+                'pages' => 320,
+                'description' => 'An adventure novel about discovering ancient secrets.',
+                'category_id' => $categories[0]->id,
             ],
         ];
 
-        foreach ($employees as $employee) {
-            Employee::create($employee);
+        foreach ($books as $book) {
+            Book::create($book);
         }
     }
 }
